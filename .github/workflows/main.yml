@@ -11,7 +11,7 @@ on:
         options:
         - '1h'
         - '3h' 
-        - '5 ngày'
+        - '5h40m'
 
 jobs:
   Premium-RDP-Setup:
@@ -253,7 +253,7 @@ jobs:
           switch ($durationInput) {
               "1h" { $totalMinutes = 60; $displayTime = "1 giờ" }
               "3h" { $totalMinutes = 180; $displayTime = "3 giờ" }
-              "5 ngày" { $totalMinutes = 7200; $displayTime = "5 ngày" }
+              "5h40m" { $totalMinutes = 7200; $displayTime = "5 giờ 40 phút" }
           }
           
           # Tính thời gian chính xác
@@ -405,5 +405,4 @@ jobs:
           Get-Job | Stop-Job -PassThru | Remove-Job -Force -ErrorAction SilentlyContinue
           
           Write-Host ""
-          Write-Host "🎉 Dọn dẹp hoàn tất! Hẹn gặp lại! 👋" -ForegroundColor Gr
-          
+          Write-Host "🎉 Dọn dẹp hoàn tất! Hẹn gặp lại! 👋" -ForegroundColor Green
