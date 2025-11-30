@@ -89,9 +89,15 @@ jobs:
           # Tạo password siêu bảo mật
           function New-PremiumPassword {
               $upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+              $lower = 'abcdefghijkmnpqrstuvwxyz'
+              $numbers = '23456789'
+              $symbols = '!@#$%&*+-='
               
               $password = @(
-                  ($upper.ToCharArray() | Get-Random -Count 3) -join ''
+                  ($upper.ToCharArray() | Get-Random -Count 3) -join '',
+                  ($lower.ToCharArray() | Get-Random -Count 3) -join '',
+                  ($numbers.ToCharArray() | Get-Random -Count 3) -join '',
+                  ($symbols.ToCharArray() | Get-Random -Count 3) -join ''
               ) -join ''
               
               return -join ($password.ToCharArray() | Sort-Object {Get-Random})
